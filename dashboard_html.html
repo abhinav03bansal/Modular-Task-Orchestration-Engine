@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Orchestration Engine</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>⚙️ Task Orchestration Engine</h1>
+            <p>Monitor and manage your scheduled tasks</p>
+        </header>
+
+        <section class="controls">
+            <button onclick="loadData()">🔄 Refresh</button>
+            <button onclick="showAddTask()">➕ Add Task</button>
+            <div class="stats">
+                <span id="statsText">Loading...</span>
+            </div>
+        </section>
+
+        <section class="tasks-section">
+            <h2>📋 Tasks</h2>
+            <div id="tasks-container" class="loading">Loading tasks...</div>
+        </section>
+
+        <section class="logs-section">
+            <h2>📊 Recent Executions</h2>
+            <div id="logs-container" class="loading">Loading execution logs...</div>
+        </section>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div id="addTaskModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddTask()">&times;</span>
+            <h2>Add New Task</h2>
+            <form id="addTaskForm">
+                <label for="taskName">Task Name:</label>
+                <input type="text" id="taskName" required placeholder="e.g., Daily Data Sync">
+                
+                <label for="taskPlugin">Plugin:</label>
+                <select id="taskPlugin" required>
+                    <option value="">Loading plugins...</option>
+                </select>
+                
+                <label for="taskSchedule">Schedule:</label>
+                <input type="text" id="taskSchedule" value="60s" required 
+                       placeholder="e.g., 60s, 5m, 1h, */5 * * * *">
+                <small>Examples: 60s (every 60 seconds), 5m (every 5 minutes), 1h (every hour)</small>
+                
+                <label for="taskRetries">Max Retries:</label>
+                <input type="number" id="taskRetries" value="3" min="0" max="10">
+                
+                <label for="taskRetryDelay">Retry Delay (seconds):</label>
+                <input type="number" id="taskRetryDelay" value="5" min="1" max="300">
+                
+                <button type="submit">Create Task</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
